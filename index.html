@@ -1,0 +1,41 @@
+<script type="module">
+// Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-analytics.js";
+
+ // 2. Импортируем функции для работы с уведомлениями (FCM)
+  import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-messaging.js";
+
+    import { 
+    getAuth, 
+    onAuthStateChanged, 
+    signInWithPopup, 
+    GithubAuthProvider  ,  signOut 
+  } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+  var firebaseConfig= {
+  apiKey: "AIzaSyCQj7tt9Ca695ZXSSdyGZndhBGP4tJrNyw",
+  authDomain: "cueclub-map-26.firebaseapp.com",
+  databaseURL: "https://cueclub-map-26-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "cueclub-map-26",
+  storageBucket: "cueclub-map-26.firebasestorage.app",
+  messagingSenderId: "818409432707",
+  appId: "1:818409432707:web:a2b184e1d3d4ed622f1db6"
+}
+
+     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+const messaging = getMessaging();
+
+async function pushStart()  {
+const registration = await navigator.serviceWorker.register("./worker.js");
+
+const token = await getToken(messaging, {
+  vapidKey: "BNTagJ2-w879mKhjlhKclrT9YrQviyRd7woclgznyYqAye2lAev0AzA7gBV58tIGAA7lb4BVUq8oOZkIXfK7qBg",
+  serviceWorkerRegistration: registration
+});
+
+}
+pushStart();
+
+</script>
